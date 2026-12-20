@@ -1,0 +1,136 @@
+# 02-GitHub-Actions与CI测试 —— 配套源代码
+# 从同名 MD 章节提取，按出现顺序排列，每个示例可单独复制运行。
+# 注意：标了 ❌ 或「错误示范」的片段故意展示坑，别直接运行。
+# 
+# ==============================================
+# 示例 1（原语言：text）
+# ==============================================
+coffee-shop/
+├── calc.py
+├── test_calc.py
+└── requirements.txt
+
+# ==============================================
+# 示例 2（原语言：python）
+# ==============================================
+def 算总价(单价, 数量, 是否会员=False):
+    小计 = 单价 * 数量
+    return 小计 * 0.9 if 是否会员 else 小计
+
+# ==============================================
+# 示例 3（原语言：python）
+# ==============================================
+from calc import 算总价
+
+def test_普通顾客():
+    assert 算总价(25, 2) == 50
+
+def test_会员折扣():
+    assert 算总价(25, 2, True) == 45
+
+# ==============================================
+# 示例 4（原语言：text）
+# ==============================================
+pytest
+
+# ==============================================
+# 示例 5（原语言：bash）
+# ==============================================
+pip install pytest
+pytest
+
+# ==============================================
+# 示例 6（原语言：yaml）
+# ==============================================
+name: Python CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 跑测试
+        run: pytest -q
+
+# ==============================================
+# 示例 7（原语言：bash）
+# ==============================================
+git add .github/workflows/ci.yml
+git commit -m "加入 CI 测试"
+git push
+
+# ==============================================
+# 示例 8（原语言：yaml）
+# ==============================================
+on:
+  schedule:
+    - cron: '0 9 * * 1'   # 每周一早上 9 点（UTC）跑
+  workflow_dispatch:       # 加一个网页上的手动「运行」按钮
+
+# ==============================================
+# 示例 9（原语言：yaml）
+# ==============================================
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+# ==============================================
+# 示例 10（原语言：yaml）
+# ==============================================
+      - name: 安装依赖
+        run: |
+          pip install -r requirements.txt
+          pip install ruff pytest
+
+      - name: 检查代码风格
+        run: ruff check .
+
+      - name: 跑测试
+        run: pytest -q
+
+# ==============================================
+# 示例 11（原语言：yaml）
+# ==============================================
+      - name: 部署到 GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+
+# ==============================================
+# 示例 12（原语言：yaml）
+# ==============================================
+      - name: 部署
+        run: ./deploy.sh
+        env:
+          API_TOKEN: ${{ secrets.DEPLOY_TOKEN }}

@@ -1,0 +1,140 @@
+<!-- 04-表格与表单 —— 配套源代码 -->
+<!-- 从同名 MD 章节提取，按出现顺序排列，每个示例可单独复制运行。 -->
+<!-- 注意：标了 ❌ 或「错误示范」的片段故意展示坑，别直接运行。 -->
+<!--  -->
+<!-- ============================================== -->
+<!-- 示例 1（原语言：html） -->
+<!-- ============================================== -->
+<table border="1">
+    <tr>
+        <th>饮品</th>
+        <th>价格</th>
+        <th>库存</th>
+    </tr>
+    <tr>
+        <td>美式</td>
+        <td>25元</td>
+        <td>10</td>
+    </tr>
+    <tr>
+        <td>拿铁</td>
+        <td>28元</td>
+        <td>5</td>
+    </tr>
+</table>
+
+<!-- ============================================== -->
+<!-- 示例 2（原语言：html） -->
+<!-- ============================================== -->
+<table border="1">
+    <tr>
+        <th colspan="2">热饮价格</th>
+    </tr>
+    <tr>
+        <td>美式</td>
+        <td>25元</td>
+    </tr>
+</table>
+
+<!-- ============================================== -->
+<!-- 示例 3（原语言：html） -->
+<!-- ============================================== -->
+<table>
+    <thead>
+        <tr><th>饮品</th><th>价格</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>美式</td><td>25元</td></tr>
+        <tr><td>拿铁</td><td>28元</td></tr>
+    </tbody>
+    <tfoot>
+        <tr><td colspan="2">以上价格含税</td></tr>
+    </tfoot>
+</table>
+
+<!-- ============================================== -->
+<!-- 示例 4（原语言：html） -->
+<!-- ============================================== -->
+<form action="/submit" method="post">
+    <!-- 各种输入框放这里 -->
+</form>
+
+<!-- ============================================== -->
+<!-- 示例 5（原语言：html） -->
+<!-- ============================================== -->
+<label for="name">姓名：</label>
+<input type="text" id="name" name="username" placeholder="请输入姓名">
+
+<!-- ============================================== -->
+<!-- 示例 6（原语言：html） -->
+<!-- ============================================== -->
+<input type="radio" name="size" value="s"> 小杯
+<input type="radio" name="size" value="m" checked> 中杯
+<input type="radio" name="size" value="l"> 大杯
+
+<!-- ============================================== -->
+<!-- 示例 7（原语言：html） -->
+<!-- ============================================== -->
+<input type="checkbox" name="addon" value="ice"> 加冰
+<input type="checkbox" name="addon" value="sugar"> 加糖
+
+<!-- ============================================== -->
+<!-- 示例 8（原语言：html） -->
+<!-- ============================================== -->
+<select name="drink">
+    <option value="americano">美式</option>
+    <option value="latte" selected>拿铁</option>
+    <option value="mocha">摩卡</option>
+</select>
+
+<!-- ============================================== -->
+<!-- 示例 9（原语言：html） -->
+<!-- ============================================== -->
+<textarea name="note" rows="4" cols="30" placeholder="备注..."></textarea>
+
+<!-- ============================================== -->
+<!-- 示例 10（原语言：html） -->
+<!-- ============================================== -->
+<button type="submit">提交订单</button>
+<button type="reset">重置</button>
+
+<!-- ============================================== -->
+<!-- 示例 11（原语言：html） -->
+<!-- ============================================== -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>点单</title>
+</head>
+<body>
+    <h1>咖啡点单</h1>
+    <form action="#" method="post">
+        <p>
+            <label for="name">姓名：</label>
+            <input type="text" id="name" name="username" placeholder="请输入姓名">
+        </p>
+        <p>
+            <label for="drink">饮品：</label>
+            <select id="drink" name="drink">
+                <option value="americano">美式</option>
+                <option value="latte">拿铁</option>
+            </select>
+        </p>
+        <p>杯型：
+            <input type="radio" name="size" value="s"> 小杯
+            <input type="radio" name="size" value="m" checked> 中杯
+        </p>
+        <p>加料：
+            <input type="checkbox" name="addon" value="ice"> 加冰
+            <input type="checkbox" name="addon" value="sugar"> 加糖
+        </p>
+        <p>
+            <label for="note">备注：</label><br>
+            <textarea id="note" name="note" rows="3" cols="30"></textarea>
+        </p>
+        <button type="submit">提交订单</button>
+        <button type="reset">重置</button>
+    </form>
+</body>
+</html>

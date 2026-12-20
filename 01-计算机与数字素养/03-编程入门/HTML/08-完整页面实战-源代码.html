@@ -1,0 +1,135 @@
+<!-- 08-完整页面实战 —— 配套源代码 -->
+<!-- 从同名 MD 章节提取，按出现顺序排列，每个示例可单独复制运行。 -->
+<!-- 注意：标了 ❌ 或「错误示范」的片段故意展示坑，别直接运行。 -->
+<!--  -->
+<!-- ============================================== -->
+<!-- 示例 1（原语言：text） -->
+<!-- ============================================== -->
+header    顶部：logo + 导航
+  ├ h1   店名
+  └ nav  导航链接
+main      主体
+  ├ section  英雄区：大标题 + 简介 + 按钮
+  └ section  菜单区：几张咖啡卡片
+footer    页脚：版权信息
+
+<!-- ============================================== -->
+<!-- 示例 2（原语言：html） -->
+<!-- ============================================== -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小明咖啡馆</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 { font-size: 24px; }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        nav a:hover { color: #e67e22; }
+
+        .hero {
+            background: #ecf0f1;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h2 { font-size: 40px; margin-bottom: 16px; }
+        .hero p { font-size: 18px; color: #555; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+        .btn:hover { background: #d35400; }
+
+        .menu { padding: 60px 40px; max-width: 1000px; margin: 0 auto; }
+        .menu h2 { text-align: center; font-size: 32px; margin-bottom: 40px; }
+        .cards { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+        .card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 24px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .card h3 { font-size: 22px; margin-bottom: 12px; }
+        .card p { color: #666; margin-bottom: 16px; }
+        .price { color: #e67e22; font-size: 20px; font-weight: bold; }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 24px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>☕ 小明咖啡馆</h1>
+        <nav>
+            <a href="#home">首页</a>
+            <a href="#menu">菜单</a>
+            <a href="#about">关于</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <h2>好好喝一杯咖啡</h2>
+            <p>每天一早，用一杯好咖啡唤醒自己。</p>
+            <a href="#menu" class="btn">看看菜单</a>
+        </section>
+
+        <section class="menu" id="menu">
+            <h2>今日推荐</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>美式</h3>
+                    <p>浓缩 + 水，清爽纯粹</p>
+                    <span class="price">25 元</span>
+                </div>
+                <div class="card">
+                    <h3>拿铁</h3>
+                    <p>浓缩 + 奶，香醇顺滑</p>
+                    <span class="price">28 元</span>
+                </div>
+                <div class="card">
+                    <h3>摩卡</h3>
+                    <p>巧克力 + 咖啡，甜而不腻</p>
+                    <span class="price">30 元</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="about">
+        <p>© 2026 小明咖啡馆 · 用心做好每一杯</p>
+    </footer>
+</body>
+</html>

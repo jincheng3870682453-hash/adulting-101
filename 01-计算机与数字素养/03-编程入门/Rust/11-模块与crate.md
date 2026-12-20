@@ -6,11 +6,11 @@
 
 ```rust
 mod 厨房 {
-    fn 冲咖啡() {
+    pub fn 冲咖啡() {
         println!("冲好一杯咖啡");
     }
 
-    fn 烧水() {
+    pub fn 烧水() {
         println!("烧水...");
     }
 }
@@ -24,7 +24,7 @@ fn main() {
 
 ```rust
 mod 菜单 {
-    mod 咖啡类 {
+    pub mod 咖啡类 {
         pub fn 美式() { println!("美式"); }
     }
 }
@@ -59,6 +59,11 @@ fn main() {
 ## use：导入简化书写
 
 ```rust
+mod 库存 {
+    pub fn 查库存(名称: &str) -> u32 { 5 }
+    pub struct 咖啡杯;
+}
+
 use std::io;
 use 库存::{查库存, 咖啡杯};   // 一次导入多个
 

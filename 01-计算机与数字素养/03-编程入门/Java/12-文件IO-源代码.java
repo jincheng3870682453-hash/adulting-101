@@ -1,10 +1,11 @@
-// 12-文件IO —— 配套源代码
-// 从同名 MD 章节提取，按出现顺序排列，每个示例可单独复制运行。
-// 注意：标了 ❌ 或「错误示范」的片段故意展示坑，别直接运行。
-// 
-// ==============================================
-// 示例 1（原语言：java）
-// ==============================================
+// 12 文件 IO：让数据留下来 —— 配套源代码
+//
+// 用法：这是本章示例的合集，按正文出现顺序排列，编号和正文代码块一一对应。
+// · 每个示例都可以单独复制出来运行；整份文件不要直接当一个程序跑（不同示例之间可能有同名变量）；
+// · 标了「错误示范」的示例已整段注释掉，它们是故意写错的，别取消注释；
+// · 终端命令不是本语言代码，同样已注释掉，复制到终端里执行。
+
+// ===== 示例 1 =====
 import java.io.*;
 
 public class Main {
@@ -19,22 +20,16 @@ public class Main {
     }
 }
 
-// ==============================================
-// 示例 2（原语言：java）
-// ==============================================
+// ===== 示例 2 =====
 new FileWriter("订单.txt", true)   // 第二个参数 true = 追加模式
 
-// ==============================================
-// 示例 3（原语言：java）
-// ==============================================
+// ===== 示例 3 =====
 import java.nio.file.*;
 
 String 内容 = Files.readString(Path.of("订单.txt"));
 System.out.println(内容);
 
-// ==============================================
-// 示例 4（原语言：java）
-// ==============================================
+// ===== 示例 4 =====
 try (BufferedReader 读 = new BufferedReader(new FileReader("订单.txt"))) {
     String 行;
     while ((行 = 读.readLine()) != null) {
@@ -44,9 +39,7 @@ try (BufferedReader 读 = new BufferedReader(new FileReader("订单.txt"))) {
     System.out.println("读取失败：" + e.getMessage());
 }
 
-// ==============================================
-// 示例 5（原语言：java）
-// ==============================================
+// ===== 示例 5 =====
 import java.nio.file.*;
 
 Path 路径 = Path.of("订单.txt");
@@ -58,9 +51,7 @@ Files.copy(源, 目标);                     // 复制
 Files.move(源, 目标);                     // 移动/重命名
 Files.readAllLines(路径);                 // 读所有行，返回 List<String>
 
-// ==============================================
-// 示例 6（原语言：java）
-// ==============================================
+// ===== 示例 6 =====
 // 写：指定 UTF-8
 try (BufferedWriter 写 = new BufferedWriter(
         new OutputStreamWriter(new FileOutputStream("订单.txt"), "UTF-8"))) {
@@ -77,9 +68,7 @@ try (BufferedReader 读 = new BufferedReader(
 String 内容 = Files.readString(Path.of("订单.txt"), StandardCharsets.UTF_8);
 Files.writeString(Path.of("订单.txt"), "中文内容", StandardCharsets.UTF_8);
 
-// ==============================================
-// 示例 7（原语言：java）
-// ==============================================
+// ===== 示例 7 =====
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;

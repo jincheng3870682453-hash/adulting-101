@@ -111,7 +111,7 @@ Windows 里有两个命令行工具：
 
 ```powershell
 dir              # 列出当前文件夹里的内容
-cd D:\           # 切换到 D 盘
+cd D:\           # 切换到 D 盘（CMD 里要写 cd /d D:\ 才管用）
 mkdir 测试文件夹  # 新建文件夹
 echo hello       # 打印一句话
 ```

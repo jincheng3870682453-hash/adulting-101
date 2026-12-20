@@ -1,0 +1,73 @@
+macOS 常用命令与操作示例
+========================================
+
+说明：下面在"终端"（Terminal）里敲。以 # 开头的是注释，解释这行干什么，不用敲。
+
+--- 常用命令 ---
+
+pwd                      # 显示当前所在目录（print working directory）
+ls                       # 列出当前目录内容
+ls -la                   # 详细列出，包括隐藏文件（. 开头的）
+cd ~                     # 回到自己的家目录
+cd ~/Downloads           # 进入下载文件夹
+cd ..                    # 回到上一级
+mkdir 测试               # 新建文件夹
+touch 笔记.txt           # 新建一个空文件
+cat 笔记.txt             # 查看文件内容
+echo hello               # 打印一句话
+open 文件.txt            # 用默认程序打开一个文件
+open .                   # 在访达里打开当前文件夹
+clear                    # 清屏
+
+--- 路径小知识 ---
+
+~                        代表你的家目录，比如 /Users/你的名字
+.                        代表当前目录
+..                       代表上一级目录
+/                        代表根目录
+
+--- 权限与软件 ---
+
+xcode-select --install    # 装 Xcode 命令行工具（含 git 等开发工具）
+git --version             # 查看 git 版本（Mac 一般自带）
+
+--- Homebrew（Mac 上装软件的神器，可选）---
+
+装了之后，一行命令装软件，不用一个个去官网下：
+
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+brew install wget         # 装 wget 这个工具
+brew list                 # 看装了哪些
+brew update               # 更新
+
+--- 快捷键速查（不是命令，是键盘操作）---
+
+⌘ + C / V / X    复制 / 粘贴 / 剪切
+⌘ + Z            撤销
+⌘ + A            全选
+⌘ + S            保存
+⌘ + Tab          切换程序
+⌘ + 空格         聚焦搜索（Spotlight）
+⌘ + Shift + N    访达里新建文件夹
+⌘ + ,            打开当前程序的设置
+
+触控板手势：
+双指点一下     右键菜单
+双指上下滑     滚动
+三指左右滑     切换程序
+四指上滑       显示桌面
+
+--- 常见坑（错误示范，别照做）---
+
+❌ 把 Windows 的 Ctrl+C 习惯照搬，在 Mac 上按 Ctrl+C
+   → 结果：没反应或触发别的。用 ⌘+C
+
+❌ 官网下载时点广告位的假"下载"按钮
+   → 结果：装到乱七八糟的东西。认准官网正经链接
+
+❌ 改文件名时把 .jpg / .docx 后缀删了
+   → 结果：文件打不开。先在访达设置里显示扩展名，只改名字主体
+
+❌ 用 sudo 乱删系统文件
+   → 结果：可能把系统搞坏。不确定的命令别加 sudo

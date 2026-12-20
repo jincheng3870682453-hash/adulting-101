@@ -1,0 +1,63 @@
+Windows 常用命令与操作示例
+========================================
+
+说明：下面在 PowerShell 或 CMD 里敲。以 # 开头的是注释，解释这行干什么，不用敲。
+
+--- PowerShell / CMD 通用 ---
+
+dir                          # 列出当前目录的内容（CMD）
+ls                           # 同上（PowerShell 里 ls 就是 dir）
+
+cd D:\                       # 切换到 D 盘根目录
+cd D:\资料\文档              # 进入某个文件夹
+cd ..                        # 回到上一级目录
+cd \                         # 回到当前盘的根目录
+
+mkdir 新建文件夹             # 新建文件夹（mkdir 也可写成 md）
+type 笔记.txt                # 查看文本文件内容（CMD）
+echo hello                   # 打印一句话
+
+copy a.txt b.txt             # 复制文件
+move a.txt D:\               # 移动文件
+del 不要的文件.txt           # 删除文件（CMD）
+ren 旧名字.txt 新名字.txt    # 重命名
+
+cls                          # 清屏（CMD）
+clear                        # 清屏（PowerShell）
+
+--- PowerShell 专属 ---
+
+Get-ChildItem                # 列目录，等同 dir
+New-Item -ItemType Directory 测试   # 新建文件夹
+Get-Location                 # 显示当前在哪
+$env:PATH                    # 查看环境变量 PATH
+
+--- 快捷键速查（不是命令，是键盘操作）---
+
+Win + E             打开文件资源管理器
+Win + S             搜索
+Win + D             显示桌面
+Win + L             锁屏
+Alt + Tab           切换窗口
+Ctrl + C / V / X    复制 / 粘贴 / 剪切
+Ctrl + Z            撤销
+Ctrl + A            全选
+Ctrl + Shift + N    新建文件夹（资源管理器里）
+F2                  重命名
+Delete              删除到回收站
+Shift + Delete      彻底删除（慎用）
+Ctrl + Shift + Esc  打开任务管理器
+
+--- 常见坑（错误示范，别照做）---
+
+❌ 安装软件一路点"下一步"，路径停在 C:\Program Files 不改
+   → 结果：C 盘爆满，电脑变卡。装的时候把 C: 改成 D:
+
+❌ 下载时点那个绿色的大按钮"高速下载"
+   → 结果：装了一堆没要的软件。找下面小字的"普通下载"
+
+❌ 重命名文件时把 .jpg / .docx 后缀一起删了
+   → 结果：文件打不开。先把扩展名显示出来，只改名字主体
+
+❌ 电脑一卡就长按电源键强制关机
+   → 结果：偶尔没事，经常这样可能丢数据。先开任务管理器结束卡住的进程

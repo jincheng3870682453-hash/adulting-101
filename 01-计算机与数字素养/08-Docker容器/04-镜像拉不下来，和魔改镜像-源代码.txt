@@ -1,0 +1,61 @@
+# 04 镜像拉不下来，和魔改镜像 —— 命令速查
+#
+# 说明：按章节顺序列出。配置文件部分用注释给出内容，自己手动写进对应文件。
+
+--- 看到超时报错 ---
+# Get "https://registry-1.docker.io/v2/": net/http: TLS handshake timeout
+
+--- 办法一：镜像加速器（daemon.json 里加） ---
+# {
+#   "registry-mirrors": [
+#     "https://你的加速器地址"
+#   ]
+# }
+
+sudo systemctl restart docker               # Linux 改完重启
+docker info | grep -A 3 "Registry Mirrors"  # 验证
+
+--- 办法二：给 Docker 配代理（daemon.json 里加） ---
+# {
+#   "proxies": {
+#     "http-proxy": "http://127.0.0.1:7890",
+#     "https-proxy": "http://127.0.0.1:7890",
+#     "no-proxy": "localhost,127.0.0.1"
+#   }
+# }
+
+sudo systemctl restart docker
+
+--- 办法三：离线搬镜像 ---
+
+# 在能联网的机器上
+docker pull nginx:1.27-alpine
+docker save -o nginx-1.27-alpine.tar nginx:1.27-alpine
+
+# 拷到目标机器后
+docker load -i nginx-1.27-alpine.tar
+docker images
+
+--- 排查本机配置 ---
+
+docker info                                   # 看 Registry Mirrors / Insecure Registries
+cat /etc/docker/daemon.json                   # Linux 配置文件
+cat ~/.docker/config.json                     # 看有没有陌生 registry 的登录信息
+python -m json.tool /etc/docker/daemon.json   # 检查 JSON 格式（Linux）
+
+--- 查镜像来源 ---
+
+docker images --digests
+docker image inspect nginx:1.27-alpine --format '{{json .RepoDigests}}'
+docker history nginx:1.27-alpine
+
+--- 按 digest 拉（示例形式，hash 换成真的） ---
+
+docker pull nginx@sha256:实际哈希值
+
+--- 清理可疑镜像 ---
+
+docker stop 容器名
+docker rm 容器名
+docker rmi 镜像名:标签
+docker volume ls          # 清理前确认数据卷

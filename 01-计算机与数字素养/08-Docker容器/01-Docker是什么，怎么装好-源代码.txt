@@ -1,0 +1,35 @@
+# 01 Docker 是什么，怎么装好 —— 命令速查
+#
+# 说明：下面按章节顺序列出这章用到的命令。
+#       # 开头的是注释，整行复制不会出错；但逐条敲理解得更快。
+
+--- 第 1 步：安装（只做一次） ---
+
+# Windows（管理员 PowerShell）：先装 WSL2，重启
+wsl --install
+
+# Windows：装完 Docker Desktop 后验证
+docker version
+docker run hello-world
+
+# Linux（Ubuntu/Debian）：官方脚本安装
+curl -fsSL https://get.docker.com | sudo sh
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+# ↑ 执行完要退出重新登录，用户的组变更才生效
+
+# Linux：验证
+docker version
+docker run hello-world
+
+--- 第 2 步：看看刚才发生了什么 ---
+
+docker ps -a            # 列出所有容器，包括已退出的
+docker images           # 列出本地已有的镜像
+docker system df        # 看看镜像/容器/数据卷各占多少空间
+
+--- 第 3 步：清理（可选，了解即可） ---
+
+docker rm 容器名或ID     # 删除已退出的容器
+docker rmi 镜像名        # 删除镜像（要先删掉用它的容器）
+# 上面的具体用法下一章细讲，这里先留个印象

@@ -1,0 +1,61 @@
+# 02 镜像与容器：用什么、怎么管 —— 命令速查
+#
+# 说明：按章节顺序列出。使用前确保 Docker 已装好。
+#       # 开头是注释，整行复制不会出错。
+
+--- 镜像 ---
+
+docker pull nginx:1.27-alpine            # 拉取，版本写死
+docker images                            # 本地镜像
+docker image inspect nginx:1.27-alpine   # 看镜像详情
+docker rmi nginx:1.27-alpine             # 删镜像
+
+--- 起容器 ---
+
+docker run -d --name web -p 8080:80 nginx:1.27-alpine
+# -d 后台运行；--name 起名；-p 宿主机端口:容器端口
+
+docker run -d --name web2 -p 8081:80 nginx:1.27-alpine   # 同一个镜像再起一个
+
+--- 日常管理 ---
+
+docker ps                     # 正在运行的容器
+docker ps -a                  # 所有容器（含已退出）
+docker stop web               # 停
+docker start web              # 启动
+docker restart web            # 重启
+docker logs web               # 看日志
+docker logs -f web            # 跟踪日志
+docker port web               # 看端口映射
+docker stats                  # 看资源占用
+docker rm web                 # 删容器，要先停
+docker rm -f web              # 强制删
+
+--- 进容器 ---
+
+docker exec -it web sh        # 进容器里的 shell，alpine 没有 bash
+# 进去后：
+#   ls /usr/share/nginx/html
+#   cat /etc/nginx/nginx.conf
+#   exit
+
+--- 数据卷 ---
+
+docker volume create pgdata
+docker run -d --name db -e POSTGRES_PASSWORD=例子用的密码 -v pgdata:/var/lib/postgresql/data postgres:16-alpine
+# 命名卷，适合数据库这类要长期保留的数据
+
+docker run -d --name web3 -p 8082:80 -v "$(pwd)/html:/usr/share/nginx/html:ro" nginx:1.27-alpine
+# 绑定挂载本地目录，:ro 只读。Windows PowerShell 里 $(pwd) 换成 ${PWD}
+# 注意：本地目录要先建好
+
+docker volume ls              # 列出卷
+docker volume rm pgdata       # 删卷（数据会没）
+
+--- 清理 ---
+
+docker system df              # 看谁占空间
+docker container prune        # 删已退出的容器
+docker image prune            # 删悬空镜像
+docker image prune -a         # 删所有没在用的镜像（小心）
+docker system prune           # 清容器/网络/悬空镜像，保留卷

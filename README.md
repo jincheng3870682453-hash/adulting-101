@@ -1,5 +1,9 @@
 # 成人必修课
 
+[![正文协议](https://img.shields.io/badge/正文协议-CC%20BY%204.0-lightgrey.svg)](./LICENSE-CONTENT.md)
+[![代码协议](https://img.shields.io/badge/代码协议-MIT-blue.svg)](./LICENSE)
+[![中文](https://img.shields.io/badge/文档-中文-green.svg)](#)
+
 > 现在很多人还没经历过完整的社会化，或者对社会上那些事还不了解——怎么用电脑、怎么看病、怎么写邮件、租房签合同要注意什么。这些东西平时没人教，这里写下来。
 
 ## 先看看你是哪种情况
